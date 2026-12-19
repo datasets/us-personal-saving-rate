@@ -1,0 +1,177 @@
+{
+  "name": "us-personal-saving-rate",
+  "title": "US Personal Saving Rate, Monthly since 1959",
+  "description": "Americans saved 4.1% of their after-tax income in October 2026, about a third of the 12% they saved on average in the 1970s; in September the rate was 3.6%, the lowest since 2022. The saving rate, personal saving, income, disposable income, outlays, consumer spending and real disposable income per person, every month since January 1959, from the US Bureau of Economic Analysis. Updated monthly.",
+  "keywords": [
+    "saving rate",
+    "personal saving",
+    "disposable income",
+    "consumer spending",
+    "household finances",
+    "BEA",
+    "NIPA",
+    "united states"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.copyright.gov/title17/92chap1.html#105",
+      "title": "Public domain (work of the US federal government, 17 USC 105)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Bureau of Economic Analysis, National Income and Product Accounts, table 2.6: Personal Income and Its Disposition, Monthly",
+      "path": "https://apps.bea.gov/iTable/?reqid=19&step=2&isuri=1&categories=survey#eyJhcHBpZCI6MTksInN0ZXBzIjpbMSwyLDNdLCJkYXRhIjpbWyJjYXRlZ29yaWVzIiwiU3VydmV5Il0sWyJOSVBBX1RhYmxlX0xpc3QiLCI3NiJdXX0="
+    },
+    {
+      "title": "US Bureau of Economic Analysis, flat file of all monthly NIPA series (NipaDataM.txt)",
+      "path": "https://apps.bea.gov/national/Release/TXT/NipaDataM.txt"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "resources": {
+        "us-personal-saving-rate": {
+          "key": "month",
+          "dateField": "month",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "us-personal-saving-rate",
+      "path": "data/us-personal-saving-rate.csv",
+      "title": "US personal saving rate and personal income and outlays, monthly since January 1959",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM)."
+          },
+          {
+            "name": "saving_rate",
+            "type": "number",
+            "description": "Personal saving as a percentage of disposable personal income (BEA series A072RC). Per cent."
+          },
+          {
+            "name": "personal_saving",
+            "type": "integer",
+            "description": "Personal saving: disposable personal income minus personal outlays (A071RC). Millions of dollars, seasonally adjusted at annual rates."
+          },
+          {
+            "name": "personal_income",
+            "type": "integer",
+            "description": "Personal income from all sources (A065RC). Millions of dollars, seasonally adjusted at annual rates."
+          },
+          {
+            "name": "disposable_income",
+            "type": "integer",
+            "description": "Disposable personal income: personal income minus personal current taxes (A067RC). Millions of dollars, seasonally adjusted at annual rates."
+          },
+          {
+            "name": "personal_outlays",
+            "type": "integer",
+            "description": "Personal outlays: consumer spending plus interest payments and current transfer payments (A068RC). Millions of dollars, seasonally adjusted at annual rates."
+          },
+          {
+            "name": "consumption",
+            "type": "integer",
+            "description": "Personal consumption expenditures (DPCERC). Millions of dollars, seasonally adjusted at annual rates."
+          },
+          {
+            "name": "real_disposable_income_per_person",
+            "type": "integer",
+            "description": "Disposable personal income per person in chained 2017 dollars, at annual rates (A229RX)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "saving-rate",
+      "title": "Americans save a third of what they did in the 1970s",
+      "description": "Personal saving as a share of disposable personal income, per cent, monthly since January 1959 (BEA, NIPA table 2.6). Months above 20% (April and May 2020, March 2021; peak 31.8%) are cut off at 20%.",
+      "resources": [
+        "us-personal-saving-rate"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toDate(datum.month + '-01')",
+            "as": "d"
+          },
+          {
+            "calculate": "toNumber(datum.saving_rate)",
+            "as": "rate"
+          },
+          {
+            "calculate": "min(datum.rate, 20)",
+            "as": "shown"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 1.5,
+          "color": "#111827",
+          "clip": true
+        },
+        "encoding": {
+          "x": {
+            "field": "d",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 12
+            }
+          },
+          "y": {
+            "field": "shown",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                20
+              ]
+            },
+            "axis": {
+              "title": "Per cent of disposable income saved"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "d",
+              "type": "temporal",
+              "format": "%b %Y",
+              "title": "Month"
+            },
+            {
+              "field": "rate",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Saving rate (%)"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

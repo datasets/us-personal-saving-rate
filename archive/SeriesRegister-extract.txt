@@ -1,0 +1,8 @@
+%SeriesCode,SeriesLabel,MetricName,CalculationType,DefaultScale,TableId:LineNo,SeriesCodeParents
+A065RC,"Equals: Personal income","Current Dollars","Level",-6,T10705:25|T20100:1|T20600:1,A067RC
+A067RC,"Disposable personal income","Current Dollars","Level",-6,T11705:13|T20100:27|T20600:27,A071RC
+A068RC,"Less: Personal outlays","Current Dollars","Level",-6,T20100:28|T20600:28,A071RC
+A071RC,"Personal saving","Current Dollars","Level",-6,T20100:34|T20600:34|T50100:9,W986RC
+A072RC,"Personal saving as a percentage of disposable personal income","Ratio","Level",0,T20100:35|T20600:35,NONE
+A229RX,"Chained (2017) dollars","Ratio","Level",0,T20100:39|T20600:39|T70100:12,NONE
+DPCERC,"Personal consumption expenditures","Current Dollars","Level",-6,OECD10205:3|T10105:2|T10505:2|T20100:29|T20305:1|T20405:1|T20505:1|T20600:29|T20805:1|U20305:1|U20305:29|U20405:1,A068RC|A191RC|LA000385|LA000409
