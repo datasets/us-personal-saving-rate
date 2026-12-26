@@ -143,18 +143,11 @@
               "tickCount": 12
             },
             "scale": {
-              "domain": [
-                {
-                  "year": 1959,
-                  "month": 1,
-                  "date": 1
-                },
-                {
-                  "year": 2026,
-                  "month": 12,
-                  "date": 1
-                }
-              ]
+              "domainMin": {
+                "year": 1959,
+                "month": 1,
+                "date": 1
+              }
             }
           },
           "y": {
